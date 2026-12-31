@@ -6,13 +6,17 @@
 <title>SignDiff: Diffusion Model for American Sign Language Production</title>
 <meta name="description" content="SignDiff generates American Sign Language videos from skeletal poses. Compare generated and reference videos and explore the Fast-SLP and FR-Net pipeline.">
 <link rel="icon" href="static/sd.svg">
-<link rel="stylesheet" href="static/styles.css?v=bc613c93f7">
+<link rel="stylesheet" href="static/styles.css?v=c8fae5476c">
 <script defer src="static/site.js"></script>
 </head>
 <body id="title">
 <header class="header"><a href="#title" class="header-title">SignDiff</a>
 <div class="header-links"><a class="header-link" href="https://github.com/SignerX">[Organization]</a>
 <a class="header-link" href="https://x.com/SenFang01">[Author X]</a></div></header>
+<aside class="announcement-banner" aria-label="Paper revision notice">
+    <p><span aria-hidden="true">&#x1F4E2;</span>&ensp;This paper has been revised several times. If any materials on the web differ from the latest arXiv PDF, please refer to the PDF.</p>
+    <button class="announcement-close" type="button" aria-label="Dismiss announcement" title="Dismiss announcement" onclick="this.parentElement.hidden = true">&times;</button>
+</aside>
 <main class="container">
 <div class="hero">
 <span class="highlight-notice">More input conditions lead to better outputs.</span>
@@ -42,7 +46,6 @@
 </figure>
 <section class="html-section" id="abstract"><h2>Abstract</h2>
 <p>In this paper, we propose a dual-condition diffusion pre-training model named <b>SignDiff</b> that can generate human sign language speakers from a skeleton pose. <b>SignDiff</b> has a novel Frame Reinforcement Network called FR-Net, similar to dense human pose estimation work, which enhances the correspondence between text lexical symbols and sign language dense pose frames, reduces the occurrence of multiple fingers in the diffusion model. In addition, we propose a new method for American Sign Language Production (ASLP), which can generate ASL skeletal pose videos from text input, integrating two new improved modules and a new loss function to improve the accuracy and quality of sign language skeletal posture and enhance the ability of the model to train on large-scale data. We propose a simple baseline for ASL production and report the scores of 17.19 and 12.85 on BLEU-4 on the How2Sign dev/test sets. We evaluated our model on the previous mainstream dataset PHOENIX14T, and our method achieved the SOTA results. In addition, our image quality far exceeds all previous results by nearly 10 percentage points in terms of SSIM.</p>
-<small><em>This paper has been revised several times. If any materials on this page differ from the latest arXiv PDF, please refer to the PDF.</em></small>
 </section>
 <section class="html-section" id="method"><h2>Method</h2>
 <p>Fast-SLP first predicts how the signer moves. SignDiff then renders the pose sequence as video. The example below shows how the additional shape condition helps define the hands and arms.</p>
