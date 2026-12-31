@@ -1,0 +1,222 @@
+/* World Snapshot (WSMs v1) project page styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #202122;
+    background: #fff;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: #fff;
+    border-bottom: 1px solid #a2a9b1;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    z-index: 100;
+    justify-content: space-between;
+}
+
+.header-title {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-left: 20px;
+}
+
+.header-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.header-link {
+    color: #3366cc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header-link:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: 100%;
+    flex: 1 0 auto;
+    max-width: 70%;
+    margin: 0 auto;
+    padding: 10px 20px 40px;
+    transition: margin-left 0.6s ease;
+}
+
+.title {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #000;
+    white-space: nowrap;
+}
+
+.authors {
+    text-align: center;
+    margin: 20px 0 10px;
+    line-height: 1.8;
+}
+
+.affiliations {
+    text-align: center;
+    margin: 10px 0;
+    color: #666;
+}
+
+.links {
+    position: relative;
+    z-index: 10002;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 45px 0 5px;
+    padding: 0;
+    width: min(90vw, 1300px);
+    margin-left: 50%;
+    transform: translateX(-50%);
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    border-radius: 4px;
+    color: #202122;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.button:hover {
+    background: #f0f0f0;
+}
+
+.markdown-section, .html-section {
+    margin: 40px 0;
+    scroll-margin-top: 70px;
+}
+
+.project-section h2,
+.markdown-section h2, .html-section h2 {
+    font-size: 1.5em;
+    margin: 1em 0;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid #c8ccd1;
+    color: #162441;
+    position: relative;
+}
+
+.markdown-section h3, .html-section h3 {
+    font-size: 1.2em;
+    margin: 0.8em 0;
+    color: #162441;
+    position: relative;
+}
+
+.markdown-section p, .html-section p {
+    margin: 1em 0;
+    line-height: 1.6;
+}
+
+.markdown-section pre, .html-section pre {
+    margin: 1em 0;
+    padding: 16px;
+    background: #f6f8fa;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+}
+
+.markdown-section code, .html-section code {
+    font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace;
+    font-size: 0.9em;
+    padding: 0.2em 0.4em;
+    background: #f6f8fa;
+    border-radius: 3px;
+}
+
+.markdown-section img, .html-section img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1em auto;
+}
+
+.title {
+        white-space: normal;
+    }
+
+.highlight-notice {
+    color: blue;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+}
+/* SignDiff media and local navigation */
+body { padding-top: 50px; }
+.header-title { color: inherit; text-decoration: none; }
+.authors span { white-space: nowrap; }
+.button svg { width: 16px; height: 16px; margin-right: 8px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+#demos { margin-top: 30px; scroll-margin-top: 70px; }
+.videos, .pair { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #14181c; border-radius: 6px; }
+.videos video { aspect-ratio: 9/8; }
+figcaption { color: #515b67; font-size: 14px; margin: 9px 0; text-align: center; }
+h4 { margin: 16px 0 7px; }
+#copy { float: right; padding: 4px 12px; cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+footer {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 0px;
+    margin-top: 0px;
+    border-top: 1px solid #a2a9b1;
+    font-size: 14px;
+    color: #666;
+}
+
+footer a {
+    color: #3366cc;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+    .container { max-width: 100%; }
+}
+@media (max-width: 760px) {
+    .wide { display: none; }
+    .title { font-size: 1.6em; text-wrap: balance; }
+    .links { gap: 8px; }
+    .button { padding: 6px 10px; }
+    .videos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .videos video { flex: 0 0 min(87%,365px); scroll-snap-align: start; }
+    .pair { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignDiff: Diffusion Model for American Sign Language Production</title>
+<meta name="description" content="SignDiff generates American Sign Language videos from skeletal poses. Compare generated and reference videos and explore the Fast-SLP and FR-Net pipeline.">
+<link rel="icon" href="static/sd.svg">
+<link rel="stylesheet" href="static/styles.css?v=bc613c93f7">
+<script defer src="static/site.js"></script>
+</head>
+<body id="title">
+<header class="header"><a href="#title" class="header-title">SignDiff</a>
+<div class="header-links"><a class="header-link" href="https://github.com/SignerX">[Organization]</a>
+<a class="header-link" href="https://x.com/SenFang01">[Author X]</a></div></header>
+<main class="container">
+<div class="hero">
+<span class="highlight-notice">More input conditions lead to better outputs.</span>
+<h1 class="title">SignDiff: Diffusion Model for American<br class="wide"> Sign Language Production</h1>
+<div class="authors">
+<span>Sen Fang</span>, <span>Chunyu Sui</span>, <span>Yanghao Zhou</span>, <span>Xuedong Zhang</span>,
+<span>Hongbin Zhong</span>, <span>Yapeng Tian</span>, <span>Chen Chen</span>
+</div>
+<div class="affiliations">SignerX Team</div>
+<div class="links">
+<a class="button" href="https://arxiv.org/abs/2308.16082"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6m-6 4h6"/></svg>Paper</a>
+<a class="button" href="https://github.com/SignDiff/Processed-Data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Data</a>
+<a class="button" href="#demos"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z M10 9l5 3-5 3z"/></svg>Demos</a>
+<a class="button" href="#abstract"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></svg>Abstract</a>
+<a class="button" href="#method"><svg viewBox="0 0 24 24"><path d="M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z"/></svg>Method</a>
+<!-- <a class="button" href="#workflow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>Workflow</a> -->
+<a class="button" href="#results"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-5M13 17V5M18 17V9"/></svg>Results</a>
+<a class="button" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M10 6H4v7h6v-7m0 7q0 5-5 6M20 6h-6v7h6v-7m0 7q0 5-5 6"/></svg>BibTeX</a>
+</div></div>
+<figure id="demos">
+<div class="videos">
+<video aria-label="SignDiff and ground truth, example 1" muted loop playsinline controls preload="metadata" src="static/video/output_combined1.mp4"></video>
+<video aria-label="SignDiff and ground truth, example 2" muted loop playsinline controls preload="metadata" src="static/video/output_combined2.mp4"></video>
+<video aria-label="SignDiff and ground truth, example 3" muted loop playsinline controls preload="metadata" src="static/video/output_combined3.mp4"></video>
+</div>
+<figcaption><strong>SignDiff</strong> (left) and <strong>ground truth</strong> (right) for each signing sequence.</figcaption>
+</figure>
+<section class="html-section" id="abstract"><h2>Abstract</h2>
+<p>In this paper, we propose a dual-condition diffusion pre-training model named <b>SignDiff</b> that can generate human sign language speakers from a skeleton pose. <b>SignDiff</b> has a novel Frame Reinforcement Network called FR-Net, similar to dense human pose estimation work, which enhances the correspondence between text lexical symbols and sign language dense pose frames, reduces the occurrence of multiple fingers in the diffusion model. In addition, we propose a new method for American Sign Language Production (ASLP), which can generate ASL skeletal pose videos from text input, integrating two new improved modules and a new loss function to improve the accuracy and quality of sign language skeletal posture and enhance the ability of the model to train on large-scale data. We propose a simple baseline for ASL production and report the scores of 17.19 and 12.85 on BLEU-4 on the How2Sign dev/test sets. We evaluated our model on the previous mainstream dataset PHOENIX14T, and our method achieved the SOTA results. In addition, our image quality far exceeds all previous results by nearly 10 percentage points in terms of SSIM.</p>
+<small><em>This paper has been revised several times. If any materials on this page differ from the latest arXiv PDF, please refer to the PDF.</em></small>
+</section>
+<section class="html-section" id="method"><h2>Method</h2>
+<p>Fast-SLP first predicts how the signer moves. SignDiff then renders the pose sequence as video. The example below shows how the additional shape condition helps define the hands and arms.</p>
+<figure><img loading="lazy" src="static/cover.png" width="3149" height="921" alt="Text, pose maps and generated signing frames, comparing skeleton plus shape on the left with skeleton alone on the right.">
+<figcaption>From English text to signing video. The left sequence uses FR-Net, while the right uses pose alone.</figcaption></figure>
+<!-- <h3 id="workflow">Workflow demo</h3>
+<video controls playsinline preload="metadata" aria-label="SignDiff workflow demonstration" src="static/video/workflow_demo3.mp4"></video> -->
+</section>
+<section class="html-section" id="results"><h2>Results</h2>
+<p>We compare image similarity across the full frame and within the hands. Lower hand pose error indicates that the generated joints are closer to their reference positions.</p>
+<a href="static/results-table.png" target="_blank" rel="noopener">
+<img src="static/results-table.png" width="652" height="268" alt="Table IV. SignDiff achieves 0.849 SSIM, 0.676 hand SSIM, 20.04 hand pose error and 25.22 FID, outperforming all five baselines. Open the full-size table.">
+</a>
+<h3>Earlier approaches</h3>
+<h4>SignSynth</h4><div class="pair"><video controls playsinline muted loop preload="metadata" aria-label="SignSynth example 1" src="static/video/SignSynth1.mp4"></video><video controls playsinline muted loop preload="metadata" aria-label="SignSynth example 2" src="static/video/SignSynth2.mp4"></video></div>
+<h4>Text2Sign</h4><div class="pair"><video controls playsinline muted loop preload="metadata" aria-label="Text2Sign example 1" src="static/video/text2sign1.mp4"></video><video controls playsinline muted loop preload="metadata" aria-label="Text2Sign example 2" src="static/video/text2sign2.mp4"></video></div>
+</section>
+<section class="html-section" id="bibtex"><h2>BibTeX <button class="button" id="copy">Copy</button></h2>
+<pre><code>@inproceedings{11099440,
+  title     = {SignDiff: Diffusion Model for American Sign Language Production},
+  author    = {Sen Fang and Chunyu Sui and Yanghao Zhou and Xuedong Zhang and
+               Hongbin Zhong and Yapeng Tian and Chen Chen},
+  booktitle = {2025 IEEE 19th International Conference on Automatic Face and Gesture Recognition (FG)},
+  year      = {2025},
+  pages     = {1--11},
+  doi       = {10.1109/FG61629.2025.11099440}
+}</code></pre></section>
+</main>
+<footer>
+        <p>This website is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.</p>
+        <p>
+            This means you are free to borrow the <a href="https://world-snapshot.github.io/WSMs/">source code</a> of this website,
+            we just ask that you link back to this page in the footer.
+        </p>
+    </footer>
+</body>
+</html>
