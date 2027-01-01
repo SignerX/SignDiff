@@ -264,3 +264,7 @@ footer a:hover {
     .announcement-banner { padding: 10px 48px 10px 16px; }
     .announcement-close { right: 6px; }
 }
+
+#updates time { color: #515b67; font-variant-numeric: tabular-nums; margin-right: 8px; }
+#updates a { color: #3366cc; text-decoration: none; }
+#updates a:hover { text-decoration: underline; }
